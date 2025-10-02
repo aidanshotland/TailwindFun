@@ -3,6 +3,9 @@
 import Image from "next/image";
 import Astro from "../components/Astro";
 import { useRef, useEffect } from "react";
+import { Orbitron } from "next/font/google";
+
+const orbitron = Orbitron({ subsets: ["latin"], weight: "700" });
 
 export default function Home() {
   const stars = Array.from({ length: 200 }).map(() => ({
@@ -64,6 +67,8 @@ export default function Home() {
     animate();
   }, []);
 
+  const starsRef = useRef<HTMLDivElement[]>([]);
+
   return (
     <div className="bg-black w-screen h-screen relative">
       {stars.map((star, i) => (
@@ -89,8 +94,16 @@ export default function Home() {
 
       <div className="flex flex-col items-center justify-center min-h-screen">
         <div className="relative">
-          <h1 className="text-7xl text-center font-bold font-sans ">404</h1>
-          <h3 className="text-4xl text-center font-sans ">Lost in Space...</h3>
+          <h1
+            className={`${orbitron.className} text-7xl text-center font-bold font-sans`}
+          >
+            404
+          </h1>
+          <h3
+            className={`${orbitron.className} text-4xl text-center font-sans `}
+          >
+            Lost in Space...
+          </h3>
         </div>
       </div>
     </div>
